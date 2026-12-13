@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta name="theme-color" content="#07090f" />
+    <meta name="description" content="Booth Rush — a 60-second tap-the-target arcade minigame. Hit targets, chain combos, dodge traps." />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2307090f'/%3E%3Ccircle cx='32' cy='32' r='18' fill='none' stroke='%2300e5ff' stroke-width='6'/%3E%3Ccircle cx='32' cy='32' r='6' fill='%2300e5ff'/%3E%3C/svg%3E" />
+    <title>Booth Rush</title>
+  </head>
+  <body>
+    <div id="app">
+      <!-- Attract screen -->
+      <section id="screen-attract" class="screen screen-active" aria-label="Booth Rush attract screen">
+        <div class="attract-inner">
+          <p class="kicker">60-SECOND ARCADE CHALLENGE</p>
+          <h1 class="title">BOOTH<br />RUSH</h1>
+          <p class="subtitle">Tap to Play</p>
+          <button id="btn-start" type="button" class="btn-big">START</button>
+          <ul class="rules">
+            <li><span class="dot dot-normal"></span>Normal target <strong>+10</strong></li>
+            <li><span class="dot dot-gold"></span>Gold target <strong>+25</strong> — gone in a flash</li>
+            <li><span class="dot dot-trap"></span>Trap <strong>&minus;15</strong> — do NOT tap</li>
+            <li><span class="dot dot-combo"></span>Chain hits for combo multipliers</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Game screen -->
+      <section id="screen-game" class="screen" aria-label="Booth Rush gameplay">
+        <header class="hud">
+          <div class="hud-cell">
+                <span class="hud-label">Score</span>
+                <span id="hud-score" class="hud-value">0</span>
+          </div>
+          <div class="hud-cell hud-timer">
+                <span class="hud-label">Time</span>
+                <span id="hud-timer" class="hud-value">60</span>
+          </div>
+          <div class="hud-cell">
+                <span class="hud-label">Combo</span>
+                <span id="hud-combo" class="hud-value">x1</span>
+          </div>
+          <button id="btn-mute" type="button" class="btn-mute" aria-label="Toggle sound" title="Toggle sound">🔊</button>
+        </header>
+        <div id="arena" class="arena" aria-label="Target arena"></div>
+        <div id="floaters" class="floaters" aria-hidden="true"></div>
+      </section>
+
+      <!-- End screen -->
+      <section id="screen-end" class="screen" aria-label="Round results">
+        <div class="end-inner">
+          <p class="kicker">ROUND OVER</p>
+          <h2 class="rank-label" id="rank-label">GOLD</h2>
+          <div class="stats-grid">
+            <div class="stat"><span class="stat-value" id="stat-score">0</span><span class="stat-label">Score</span></div>
+            <div class="stat"><span class="stat-value" id="stat-accuracy">0%</span><span class="stat-label">Accuracy</span></div>
+            <div class="stat"><span class="stat-value" id="stat-combo">x1</span><span class="stat-label">Best Combo</span></div>
+          </div>
+          <div class="save-row">
+            <input id="input-name" class="input-name" type="text" maxlength="12" placeholder="NAME / INITIALS" autocomplete="off" spellcheck="false" />
+            <button id="btn-save" type="button" class="btn-med">SAVE SCORE</button>
+          </div>
+          <h3 class="lb-title">TOP 10</h3>
+          <ol id="leaderboard" class="leaderboard"></ol>
+          <button id="btn-again" type="button" class="btn-big">PLAY AGAIN</button>
+        </div>
+      </section>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

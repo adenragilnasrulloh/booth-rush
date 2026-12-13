@@ -1,0 +1,15 @@
+{
+  "name": "booth-rush",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Booth Rush — a 60-second tap-the-target arcade minigame for event booths. Static site, no backend.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "vite": "^5.4.11"
+  }
+}
