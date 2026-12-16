@@ -286,8 +286,18 @@ function spawnTarget() {
 
   el.addEventListener('pointerdown', (event) => {
     event.stopPropagation();
-    if (!state.running || el.classList.contains('target-hit')) return;
+    if (!state.running || !state.liveTargets.has(target) || el.classList.contains('target-hit')) return;
     onTargetClick(target, event);
+  });
+
+  el.addEventListener('click', (event) => {
+    if (event.detail !== 0 || !state.running || !state.liveTargets.has(target)) return;
+    event.stopPropagation();
+    const rect = el.getBoundingClientRect();
+    onTargetClick(target, {
+      clientX: rect.left + rect.width / 2,
+      clientY: rect.top + rect.height / 2,
+    });
   });
 
   target.lifeTimer = setTimeout(() => removeTarget(target, false), life);
