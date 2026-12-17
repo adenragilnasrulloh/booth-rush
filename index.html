@@ -5,6 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
     <meta name="theme-color" content="#07090f" />
     <meta name="description" content="Booth Rush — a 60-second tap-the-target arcade minigame. Hit targets, chain combos, dodge traps." />
+    <meta property="og:title" content="Booth Rush" />
+    <meta property="og:description" content="Booth Rush — a 60-second tap-the-target arcade minigame. Hit targets, chain combos, dodge traps." />
+    <meta property="og:type" content="website" />
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2307090f'/%3E%3Ccircle cx='32' cy='32' r='18' fill='none' stroke='%2300e5ff' stroke-width='6'/%3E%3Ccircle cx='32' cy='32' r='6' fill='%2300e5ff'/%3E%3C/svg%3E" />
     <title>Booth Rush</title>
   </head>
@@ -27,7 +30,7 @@
       </section>
 
       <!-- Game screen -->
-      <section id="screen-game" class="screen" aria-label="Booth Rush gameplay">
+      <section id="screen-game" class="screen" aria-label="Booth Rush gameplay" tabindex="-1">
         <header class="hud">
           <div class="hud-cell">
                 <span class="hud-label">Score</span>
@@ -51,14 +54,14 @@
       <section id="screen-end" class="screen" aria-label="Round results">
         <div class="end-inner">
           <p class="kicker">ROUND OVER</p>
-          <h2 class="rank-label" id="rank-label">GOLD</h2>
+          <h2 class="rank-label" id="rank-label" tabindex="-1">GOLD</h2>
           <div class="stats-grid">
             <div class="stat"><span class="stat-value" id="stat-score">0</span><span class="stat-label">Score</span></div>
             <div class="stat"><span class="stat-value" id="stat-accuracy">0%</span><span class="stat-label">Accuracy</span></div>
             <div class="stat"><span class="stat-value" id="stat-combo">x1</span><span class="stat-label">Best Combo</span></div>
           </div>
           <div class="save-row">
-            <input id="input-name" class="input-name" type="text" maxlength="12" placeholder="NAME / INITIALS" autocomplete="off" spellcheck="false" />
+            <input id="input-name" class="input-name" type="text" maxlength="12" placeholder="NAME / INITIALS" aria-label="Name or initials for leaderboard" autocomplete="off" spellcheck="false" />
             <button id="btn-save" type="button" class="btn-med">SAVE SCORE</button>
           </div>
           <h3 class="lb-title">TOP 10</h3>

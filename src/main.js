@@ -167,6 +167,8 @@ function showScreen(name) {
   for (const [key, el] of Object.entries(screens)) {
     el.classList.toggle('screen-active', key === name);
   }
+  const focusTarget = name === 'game' ? screens.game : name === 'end' ? rankLabel : null;
+  focusTarget?.focus({ preventScroll: true });
 }
 
 /* ------------------------------------------------------------------ */
@@ -495,6 +497,7 @@ function saveScore() {
   btnSave.disabled = true;
   inputName.disabled = true;
   inputName.value = name;
+  btnAgain.focus();
   beep(880, 0.08, 'square', 0.05);
 }
 

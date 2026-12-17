@@ -588,3 +588,27 @@ body {
     grid-template-columns: 1fr;
   }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .target-gone,
+  .target-hit {
+    animation-duration: 0.01ms !important;
+  }
+
+  .floater {
+    animation: reduced-fade 0.01ms linear forwards !important;
+  }
+}
+
+@keyframes reduced-fade {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
