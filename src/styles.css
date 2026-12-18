@@ -183,6 +183,10 @@ body {
 .dot-gold { background: #ffcf3d; box-shadow: 0 0 10px #ffcf3d; }
 .dot-trap { background: transparent; border: 4px solid #ff4d6a; width: 0.8rem; height: 0.8rem; }
 .dot-combo { background: #ae00ff; }
+.dot-fever {
+  background: linear-gradient(90deg, #ffcf3d, #ff7bd5);
+  box-shadow: 0 0 10px rgba(255, 207, 61, 0.8);
+}
 
 /* ---------------------------------------------------------------- */
 /* Game screen                                                       */
@@ -237,6 +241,31 @@ body {
   animation: blink-soft 0.5s steps(2, end) infinite;
 }
 
+/* FEVER TIME badge — appears in the HUD during the final 10 seconds.
+   The blink animation is neutralized under prefers-reduced-motion by the
+   global rule at the bottom of this file; the badge itself stays visible. */
+
+.fever-badge {
+  margin-top: 0.25rem;
+  font-size: clamp(0.6rem, 1.9vw, 0.85rem);
+  letter-spacing: 0.18em;
+  color: #12040a;
+  background: linear-gradient(90deg, #ffcf3d, #ff7bd5);
+  border-radius: 999px;
+  padding: 0.18em 0.7em;
+  box-shadow: 0 0 18px rgba(255, 123, 213, 0.8);
+  animation: fever-blink 0.5s steps(2, end) infinite;
+}
+
+.fever-badge[hidden] {
+  display: none;
+}
+
+@keyframes fever-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
 .combo-pulse {
   animation: combo-pop 0.3s ease-out;
 }
@@ -273,6 +302,33 @@ body {
   cursor: crosshair;
 }
 
+/* FEVER TIME arena treatment: static glowing border plus a pulsing glow
+   overlay. The pulse animation collapses under prefers-reduced-motion while
+   the border glow and tint remain visible. The overlay sits below targets. */
+
+.arena.fever {
+  box-shadow:
+    inset 0 0 0 4px rgba(255, 207, 61, 0.85),
+    inset 0 0 90px rgba(255, 123, 213, 0.22);
+}
+
+.arena.fever::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(ellipse at 50% -10%, rgba(255, 207, 61, 0.16), transparent 60%),
+    radial-gradient(ellipse at 50% 110%, rgba(174, 0, 255, 0.18), transparent 60%);
+  animation: fever-pulse 0.6s ease-in-out infinite;
+}
+
+@keyframes fever-pulse {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 0.9; }
+}
+
 /* ---------------------------------------------------------------- */
 /* Targets (CSS-drawn)                                                */
 /* ---------------------------------------------------------------- */
@@ -283,6 +339,7 @@ body {
   border: none;
   cursor: pointer;
   padding: 0;
+  z-index: 1;
   animation: target-in 0.16s cubic-bezier(0.2, 1.4, 0.4, 1) both;
 }
 

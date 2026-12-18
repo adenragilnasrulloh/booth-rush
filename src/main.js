@@ -29,6 +29,11 @@ const SCORE_GOLD = 25;
 const SCORE_TRAP = -15;
 const COMBO_CAP = 5; // multiplier caps at x5
 
+// FEVER TIME: the final 10 seconds of the round award a flat +5 bonus
+// on every correct hit (normal and gold). Traps are unaffected.
+const FEVER_MS = 10_000;
+const FEVER_BONUS = 5;
+
 const LB_KEY = 'booth-rush:leaderboard';
 const MUTE_KEY = 'booth-rush:muted';
 const LB_MAX = 10;
@@ -56,6 +61,7 @@ const floaters = $('floaters');
 const hudScore = $('hud-score');
 const hudTimer = $('hud-timer');
 const hudCombo = $('hud-combo');
+const feverBadge = $('fever-badge');
 const btnStart = $('btn-start');
 const btnAgain = $('btn-again');
 const btnSave = $('btn-save');
@@ -77,6 +83,7 @@ const state = {
   elapsed: 0,
   score: 0,
   streak: 0,
+  fever: false,
   bestCombo: 1,
   totalClicks: 0,
   correctClicks: 0,
@@ -139,6 +146,12 @@ const sfx = {
     beep(520, 0.08, 'square', 0.05);
     beep(780, 0.10, 'square', 0.05, 0.09);
   },
+  fever() {
+    beep(523, 0.09, 'square', 0.06);
+    beep(659, 0.09, 'square', 0.06, 0.09);
+    beep(784, 0.09, 'square', 0.06, 0.18);
+    beep(1047, 0.22, 'square', 0.06, 0.27);
+  },
   end() {
     beep(523, 0.14, 'square', 0.05);
     beep(392, 0.14, 'square', 0.05, 0.14);
@@ -179,6 +192,13 @@ function multiplier() {
   return Math.max(1, Math.min(state.streak, COMBO_CAP));
 }
 
+function applyFever(active) {
+  state.fever = active;
+  arena.classList.toggle('fever', active);
+  feverBadge.hidden = !active;
+  if (active) sfx.fever();
+}
+
 function currentPhase() {
   const idx = Math.min(PHASES.length - 1, Math.floor(state.elapsed / PHASE_MS));
   return Math.max(0, idx);
@@ -191,6 +211,8 @@ function updateHud() {
   const secs = Math.ceil(remain / 1000);
   hudTimer.textContent = String(secs);
   hudTimer.classList.toggle('timer-low', secs <= 10);
+  const feverActive = state.running && remain > 0 && remain <= FEVER_MS;
+  if (feverActive !== state.fever) applyFever(feverActive);
 }
 
 function floatText(x, y, text, cls) {
@@ -327,7 +349,7 @@ function registerCorrect(kind, event) {
   state.bestCombo = Math.max(state.bestCombo, multiplier());
   const mult = multiplier();
   const base = kind === 'gold' ? SCORE_GOLD : SCORE_NORMAL;
-  const gained = base * mult;
+  const gained = base * mult + (state.fever ? FEVER_BONUS : 0);
   state.score += gained;
 
   const p = arenaPoint(event);
@@ -383,7 +405,9 @@ function startRound() {
     bestCombo: 1,
     totalClicks: 0,
     correctClicks: 0,
+    fever: false,
   });
+  applyFever(false);
   state.liveTargets.clear();
   arena.querySelectorAll('.target').forEach((el) => el.remove());
   floaters.querySelectorAll('.floater').forEach((el) => el.remove());
@@ -407,6 +431,7 @@ function startRound() {
 
 function endRound() {
   state.running = false;
+  applyFever(false);
   clearTimeout(state.spawnTimer);
   clearInterval(state.tickTimer);
   for (const target of [...state.liveTargets]) {
